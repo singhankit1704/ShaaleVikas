@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Name -->
+    <string name="app_name">Shaale-Vikas</string>
+    <string name="app_tagline">Building Better Schools Together</string>
+
+    <!-- Auth -->
+    <string name="sign_in">Sign In</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="full_name">Full Name</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="toggle_login">Already have an account? Sign In</string>
+    <string name="toggle_signup">New here? Create Account</string>
+    <string name="are_you_alumni">I am an Alumni</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_hall_of_fame">Hall of Fame</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Dashboard -->
+    <string name="school_needs">School Needs</string>
+    <string name="search_hint">Search needs, schools…</string>
+    <string name="filter_all">All Categories</string>
+    <string name="no_needs">No needs found. Check back later!</string>
+    <string name="total_needs">Total Needs</string>
+    <string name="total_pledges">Pledges</string>
+    <string name="completed">Completed</string>
+
+    <!-- Need Detail -->
+    <string name="pledge_support">🤝 Pledge Support</string>
+    <string name="before_photo">Before</string>
+    <string name="after_photo">After</string>
+    <string name="progress_updates">Progress Updates</string>
+    <string name="no_updates">No updates posted yet.</string>
+    <string name="impact_photos">Impact Photos</string>
+
+    <!-- Admin -->
+    <string name="admin_dashboard">Admin Dashboard</string>
+    <string name="add_need">Add Need</string>
+    <string name="edit_need">Edit Need</string>
+    <string name="delete_need">Delete Need</string>
+    <string name="title_hint">Need Title *</string>
+    <string name="description_hint">Describe the issue in detail *</string>
+    <string name="school_name_hint">School Name *</string>
+    <string name="location_hint">Location / District</string>
+    <string name="target_amount_hint">Target Pledge Amount (₹)</string>
+    <string name="raised_amount_hint">Current Raised Amount (₹)</string>
+    <string name="pick_before_photo">📷 Pick Before Photo</string>
+    <string name="pick_after_photo">📷 Pick After Photo</string>
+    <string name="save">Save</string>
+
+    <!-- Hall of Fame -->
+    <string name="hall_of_fame">Hall of Fame</string>
+    <string name="top_supporters">Top Supporters</string>
+    <string name="no_donors">No supporters yet. Be the first!</string>
+    <string name="rank_legend">👑 Legend</string>
+    <string name="rank_hero">🏆 Hero</string>
+    <string name="rank_champion">⭐ Champion</string>
+    <string name="rank_supporter">🌱 Supporter</string>
+
+    <!-- Profile -->
+    <string name="dark_mode">Dark Mode</string>
+    <string name="logout">Logout</string>
+
+    <!-- Misc -->
+    <string name="overall_progress">Overall Progress</string>
+    <string name="view_impact">View Impact Photos</string>
+    <string name="content_description_avatar">User avatar</string>
+    <string name="content_description_logo">Shaale-Vikas logo</string>
+</resources>

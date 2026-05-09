@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:paddingBottom="32dp">
+
+        <!-- Add/Edit Need Form -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.ShaaleVikas.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/title_hint"
+            android:layout_marginBottom="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.ShaaleVikas.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/description_hint"
+            android:layout_marginBottom="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textMultiLine"
+                android:minLines="3" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.ShaaleVikas.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/school_name_hint"
+            android:layout_marginBottom="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etSchoolName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.ShaaleVikas.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/location_hint"
+            android:layout_marginBottom="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etLocation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Category Spinner -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Category" android:textSize="12sp" android:textColor="@color/text_secondary"
+            android:layout_marginBottom="4dp" />
+        <Spinner android:id="@+id/spinnerCategory" android:layout_width="match_parent"
+            android:layout_height="48dp" android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_spinner" />
+
+        <!-- Priority Spinner -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Priority" android:textSize="12sp" android:textColor="@color/text_secondary"
+            android:layout_marginBottom="4dp" />
+        <Spinner android:id="@+id/spinnerPriority" android:layout_width="match_parent"
+            android:layout_height="48dp" android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_spinner" />
+
+        <!-- Status Spinner -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Status" android:textSize="12sp" android:textColor="@color/text_secondary"
+            android:layout_marginBottom="4dp" />
+        <Spinner android:id="@+id/spinnerStatus" android:layout_width="match_parent"
+            android:layout_height="48dp" android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_spinner" />
+
+        <!-- Amounts Row -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.ShaaleVikas.TextInput"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:hint="@string/target_amount_hint"
+                android:layout_marginEnd="8dp" android:layout_marginBottom="12dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etTargetAmount" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.ShaaleVikas.TextInput"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:hint="@string/raised_amount_hint"
+                android:layout_marginBottom="12dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etRaisedAmount" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <!-- Before Image -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPickBefore"
+            style="@style/Widget.ShaaleVikas.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/pick_before_photo"
+            android:layout_marginBottom="8dp" />
+        <ImageView android:id="@+id/ivBeforePreview"
+            android:layout_width="match_parent" android:layout_height="160dp"
+            android:scaleType="centerCrop" android:layout_marginBottom="12dp"
+            android:visibility="gone"
+            android:background="@drawable/bg_image_placeholder" />
+
+        <!-- After Image -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPickAfter"
+            style="@style/Widget.ShaaleVikas.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/pick_after_photo"
+            android:layout_marginBottom="8dp" />
+        <ImageView android:id="@+id/ivAfterPreview"
+            android:layout_width="match_parent" android:layout_height="160dp"
+            android:scaleType="centerCrop" android:layout_marginBottom="16dp"
+            android:visibility="gone"
+            android:background="@drawable/bg_image_placeholder" />
+
+        <!-- Progress Bar -->
+        <ProgressBar android:id="@+id/progressBar"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:visibility="gone"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Save Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/save"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+</ScrollView>

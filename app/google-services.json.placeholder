@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ╔══════════════════════════════════════════════════════════════════════╗
+  ║  IMPORTANT – Replace this file with your real google-services.json  ║
+  ║  downloaded from the Firebase Console:                               ║
+  ║    https://console.firebase.google.com → Project Settings → Apps    ║
+  ║                                                                      ║
+  ║  Steps:                                                              ║
+  ║  1. Create a Firebase project named "ShaaleVikas"                   ║
+  ║  2. Add an Android app with package: com.shaalevikas.app            ║
+  ║  3. Download google-services.json                                    ║
+  ║  4. Place it at:  app/google-services.json                          ║
+  ╚══════════════════════════════════════════════════════════════════════╝
+-->
+<!-- THIS IS A PLACEHOLDER — DO NOT USE IN PRODUCTION -->

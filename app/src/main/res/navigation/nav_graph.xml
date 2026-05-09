@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.shaalevikas.app.fragments.DashboardFragment"
+        android:label="Dashboard" />
+
+    <fragment
+        android:id="@+id/hallOfFameFragment"
+        android:name="com.shaalevikas.app.fragments.HallOfFameFragment"
+        android:label="Hall of Fame" />
+
+    <fragment
+        android:id="@+id/progressFragment"
+        android:name="com.shaalevikas.app.fragments.ProgressFragment"
+        android:label="Progress" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.shaalevikas.app.fragments.ProfileFragment"
+        android:label="Profile" />
+
+</navigation>

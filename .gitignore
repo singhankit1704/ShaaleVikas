@@ -1,0 +1,25 @@
+# ShaaleVikas Android
+
+# Local properties (never commit)
+local.properties
+*.keystore
+*.jks
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Android Studio
+.idea/
+*.iml
+*.iws
+.DS_Store
+
+# Firebase
+google-services.json
+
+# Misc
+captures/
+.externalNativeBuild/
+.cxx/

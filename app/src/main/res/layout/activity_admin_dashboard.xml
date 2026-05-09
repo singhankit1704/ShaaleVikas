@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+    <!-- Stats Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_gradient_primary"
+        android:padding="16dp">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/tvTotalNeeds" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="#FFFFFF"
+                android:textSize="22sp" android:textStyle="bold" android:text="0" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#CCFFFFff" android:textSize="11sp" android:text="Total" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/tvCompleted" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="#51CF66"
+                android:textSize="22sp" android:textStyle="bold" android:text="0" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#CCFFFFff" android:textSize="11sp" android:text="Done" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/tvInProgress" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="#FCC419"
+                android:textSize="22sp" android:textStyle="bold" android:text="0" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#CCFFFFff" android:textSize="11sp" android:text="Active" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/tvOpen" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="#FF6B6B"
+                android:textSize="22sp" android:textStyle="bold" android:text="0" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#CCFFFFff" android:textSize="11sp" android:text="Open" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Need List -->
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvNeeds"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="8dp"
+            android:clipToPadding="false" />
+
+        <ProgressBar android:id="@+id/progressBar"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:visibility="gone" />
+
+        <TextView android:id="@+id/tvEmpty"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:text="No needs found. Add one!"
+            android:textColor="@color/text_secondary" android:textSize="15sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- FAB Add -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabAddNeed"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:text="Add Need"
+        app:icon="@drawable/ic_add"
+        app:backgroundTint="@color/secondary"
+        android:textColor="#FFFFFF" />
+
+</LinearLayout>

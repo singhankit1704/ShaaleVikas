@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Brand Color – Deep Indigo/Blue -->
+    <color name="primary">#3B5BDB</color>
+    <color name="primary_dark">#2F4AC0</color>
+    <color name="primary_light">#748FFC</color>
+    <color name="secondary">#F76707</color>
+    <color name="secondary_light">#FF922B</color>
+
+    <!-- Surfaces -->
+    <color name="background">#F8F9FA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#EDF2FF</color>
+
+    <!-- Dark Mode -->
+    <color name="background_dark">#0D0F14</color>
+    <color name="surface_dark">#1A1D27</color>
+    <color name="surface_variant_dark">#252A3A</color>
+
+    <!-- Text -->
+    <color name="text_primary">#1A1D27</color>
+    <color name="text_secondary">#6C757D</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Status / Priority Colors -->
+    <color name="priority_low">#51CF66</color>
+    <color name="priority_medium">#FCC419</color>
+    <color name="priority_high">#FF6B6B</color>
+    <color name="priority_critical">#C92A2A</color>
+
+    <color name="status_open">#339AF0</color>
+    <color name="status_in_progress">#FCC419</color>
+    <color name="status_completed">#51CF66</color>
+
+    <!-- Badge Colors -->
+    <color name="badge_supporter">#51CF66</color>
+    <color name="badge_champion">#FCC419</color>
+    <color name="badge_hero">#FF6B6B</color>
+    <color name="badge_legend">#7950F2</color>
+
+    <!-- Progress Bar -->
+    <color name="progress_track">#E9ECEF</color>
+    <color name="progress_fill">#3B5BDB</color>
+
+    <!-- Divider -->
+    <color name="divider">#DEE2E6</color>
+    <color name="ripple">#1A3B5BDB</color>
+
+    <!-- Gradient Start/End -->
+    <color name="gradient_start">#3B5BDB</color>
+    <color name="gradient_end">#7950F2</color>
+
+    <!-- Gold / Silver / Bronze for podium -->
+    <color name="gold">#FCC419</color>
+    <color name="silver">#ADB5BD</color>
+    <color name="bronze">#E8590C</color>
+</resources>
