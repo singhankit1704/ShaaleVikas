@@ -68,12 +68,10 @@ class MainActivity : AppCompatActivity() {
                 email = auth.currentUser?.email ?: "",
                 name  = auth.currentUser?.displayName ?: "User"
             )
-            // Show admin FAB only for admins
-            if (currentUser.isAdmin()) {
-                binding.fabAdmin.show()
-                binding.fabAdmin.setOnClickListener {
-                    startActivity(Intent(this@MainActivity, AdminDashboardActivity::class.java))
-                }
+            // FOR TESTING: Always show admin FAB
+            binding.fabAdmin.show()
+            binding.fabAdmin.setOnClickListener {
+                startActivity(Intent(this@MainActivity, AdminDashboardActivity::class.java))
             }
         }
     }

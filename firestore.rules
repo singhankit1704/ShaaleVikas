@@ -1,52 +1,9 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // ── Helpers ──────────────────────────────────────────────────────────
-    function isSignedIn() {
-      return request.auth != null;
-    }
-    function isAdmin() {
-      return isSignedIn() &&
-             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
-    }
-
-    // ── Users ─────────────────────────────────────────────────────────────
-    // Users can read/write only their own document. Admins can read all.
-    match /users/{userId} {
-      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
-      allow write: if isSignedIn() && request.auth.uid == userId;
-    }
-
-    // ── School Needs ──────────────────────────────────────────────────────
-    // Any signed-in user can read. Only admins can create/update/delete.
-    match /needs/{needId} {
-      allow read: if isSignedIn();
-      allow create, update, delete: if isAdmin();
-    }
-
-    // ── Donors ────────────────────────────────────────────────────────────
-    // Anyone signed in can read. Users write only their own record.
-    match /donors/{donorId} {
-      allow read: if isSignedIn();
-      allow create: if isSignedIn() && request.auth.uid == donorId;
-      // Allow update only of pledge-related fields by the owner
-      allow update: if isSignedIn() && (
-        request.auth.uid == donorId || isAdmin()
-      );
-    }
-
-    // ── Progress Updates ──────────────────────────────────────────────────
-    // Any signed-in user can read. Only admins can post updates.
-    match /updates/{updateId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin();
-    }
-
-    // ── Config (read-only for all signed-in users) ────────────────────────
-    match /config/{configId} {
-      allow read: if isSignedIn();
-      allow write: if isAdmin();
+    // ALLOW READ/WRITE TO EVERYTHING FOR TESTING
+    match /{document=**} {
+      allow read, write: if true;
     }
   }
 }

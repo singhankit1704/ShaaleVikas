@@ -35,12 +35,14 @@
         <activity
             android:name=".activities.AuthActivity"
             android:exported="false"
+            android:theme="@style/Theme.ShaaleVikas.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Main Activity -->
         <activity
             android:name=".activities.MainActivity"
             android:exported="false"
+            android:theme="@style/Theme.ShaaleVikas.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Add/Edit Need Activity -->

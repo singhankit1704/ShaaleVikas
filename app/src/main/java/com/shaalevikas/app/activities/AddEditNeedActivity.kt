@@ -142,11 +142,33 @@ class AddEditNeedActivity : AppCompatActivity() {
             binding.progressBar.show()
             binding.btnSave.isEnabled = false
 
+            if (!FirebaseRepository.isCloudinaryReady()) {
+                toast("Cloudinary not initialized. Check ShaaleVikasApp.kt")
+                binding.progressBar.hide()
+                binding.btnSave.isEnabled = true
+                return@setOnClickListener
+            }
+
             lifecycleScope.launch {
-                val beforeUrl = beforeImageUri?.let { uploadImage(it, "before") }
-                    ?: existingNeed?.beforeImageUrl ?: ""
-                val afterUrl  = afterImageUri?.let { uploadImage(it, "after") }
-                    ?: existingNeed?.afterImageUrl ?: ""
+                val beforeUrl = beforeImageUri?.let { uri ->
+                    val result = uploadImageWithResult(uri, "before")
+                    result.getOrElse { 
+                        toast("Before image upload failed: ${it.message}")
+                        binding.progressBar.hide()
+                        binding.btnSave.isEnabled = true
+                        return@launch 
+                    }
+                } ?: existingNeed?.beforeImageUrl ?: ""
+
+                val afterUrl = afterImageUri?.let { uri ->
+                    val result = uploadImageWithResult(uri, "after")
+                    result.getOrElse { 
+                        toast("After image upload failed: ${it.message}")
+                        binding.progressBar.hide()
+                        binding.btnSave.isEnabled = true
+                        return@launch 
+                    }
+                } ?: existingNeed?.afterImageUrl ?: ""
 
                 val need = SchoolNeed(
                     id           = existingNeed?.id ?: "",
@@ -182,10 +204,11 @@ class AddEditNeedActivity : AppCompatActivity() {
         }
     }
 
-    private suspend fun uploadImage(uri: Uri, type: String): String {
-        val bytes = contentResolver.openInputStream(uri)?.readBytes() ?: return ""
+    private suspend fun uploadImageWithResult(uri: Uri, type: String): Result<String> {
+        val bytes = contentResolver.openInputStream(uri)?.readBytes() 
+            ?: return Result.failure(Exception("Could not read image bytes"))
         val path  = "needs/$type/${System.currentTimeMillis()}.jpg"
-        return FirebaseRepository.uploadImage(path, bytes).getOrNull() ?: ""
+        return FirebaseRepository.uploadImage(path, bytes)
     }
 
     override fun onSupportNavigateUp(): Boolean {

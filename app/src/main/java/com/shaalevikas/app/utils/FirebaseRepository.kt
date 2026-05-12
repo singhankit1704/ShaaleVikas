@@ -1,12 +1,17 @@
 package com.shaalevikas.app.utils
 
+import com.cloudinary.android.MediaManager
+import com.cloudinary.android.callback.ErrorInfo
+import com.cloudinary.android.callback.UploadCallback
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.storage.FirebaseStorage
+import com.shaalevikas.app.ShaaleVikasApp
 import com.shaalevikas.app.models.Donor
 import com.shaalevikas.app.models.SchoolNeed
 import com.shaalevikas.app.models.Update
 import com.shaalevikas.app.models.User
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.tasks.await
+import kotlin.coroutines.resume
 
 /**
  * Firebase repository handling all Firestore and Storage operations.
@@ -16,7 +21,6 @@ import kotlinx.coroutines.tasks.await
 object FirebaseRepository {
 
     private val db = FirebaseFirestore.getInstance()
-    private val storage = FirebaseStorage.getInstance()
 
     // ─── Collection References ────────────────────────────────────────────────
     private val needsRef     = db.collection("needs")
@@ -80,17 +84,24 @@ object FirebaseRepository {
     suspend fun pledgeSupport(needId: String, userId: String, amount: Double): Result<Unit> {
         return try {
             db.runTransaction { transaction ->
-                val needDoc = transaction.get(needsRef.document(needId))
+                // 1. Perform ALL Reads first
+                val needDoc  = transaction.get(needsRef.document(needId))
+                val donorDoc = transaction.get(donorsRef.document(userId))
+
+                // 2. Calculate values
                 val current = needDoc.getLong("pledgeCount") ?: 0L
                 val raised  = needDoc.getDouble("raisedAmount") ?: 0.0
+                
+                val donorPledges = donorDoc.getLong("pledgeCount") ?: 0L
+                val donorTotal   = donorDoc.getDouble("totalContribution") ?: 0.0
+
+                // 3. Perform ALL Writes last
                 transaction.update(needsRef.document(needId), mapOf(
                     "pledgeCount"  to current + 1,
                     "raisedAmount" to raised + amount,
                     "updatedAt"    to System.currentTimeMillis()
                 ))
-                val donorDoc = transaction.get(donorsRef.document(userId))
-                val donorPledges = donorDoc.getLong("pledgeCount") ?: 0L
-                val donorTotal   = donorDoc.getDouble("totalContribution") ?: 0.0
+
                 transaction.update(donorsRef.document(userId), mapOf(
                     "pledgeCount"         to donorPledges + 1,
                     "totalContribution"   to donorTotal + amount,
@@ -161,18 +172,41 @@ object FirebaseRepository {
 
     // ─── Storage ──────────────────────────────────────────────────────────────
 
+    fun isCloudinaryReady(): Boolean {
+        return try {
+            MediaManager.get()
+            true
+        } catch (e: Exception) {
+            false
+        }
+    }
+
     /**
-     * Upload an image to Firebase Storage.
-     * @param path  Storage path e.g. "needs/before/abc123.jpg"
+     * Upload an image to Cloudinary.
+     * @param path  Used as a tag or part of the filename
      * @param bytes Raw image bytes
      * @return Download URL string on success
      */
-    suspend fun uploadImage(path: String, bytes: ByteArray): Result<String> {
-        return try {
-            val ref = storage.reference.child(path)
-            ref.putBytes(bytes).await()
-            val url = ref.downloadUrl.await().toString()
-            Result.success(url)
-        } catch (e: Exception) { Result.failure(e) }
+    suspend fun uploadImage(path: String, bytes: ByteArray): Result<String> = suspendCancellableCoroutine { continuation ->
+        try {
+            // Use unsigned upload with the preset from ShaaleVikasApp
+            MediaManager.get().upload(bytes)
+                .unsigned(ShaaleVikasApp.CLOUDINARY_PRESET)
+                .option("folder", "shaale_vikas")
+                .callback(object : UploadCallback {
+                    override fun onStart(requestId: String) {}
+                    override fun onProgress(requestId: String, bytes: Long, totalBytes: Long) {}
+                    override fun onSuccess(requestId: String, resultData: Map<*, *>) {
+                        val url = resultData["secure_url"] as? String ?: ""
+                        if (continuation.isActive) continuation.resume(Result.success(url))
+                    }
+                    override fun onError(requestId: String, error: ErrorInfo) {
+                        if (continuation.isActive) continuation.resume(Result.failure(Exception(error.description)))
+                    }
+                    override fun onReschedule(requestId: String, error: ErrorInfo) {}
+                }).dispatch()
+        } catch (e: Exception) {
+            if (continuation.isActive) continuation.resume(Result.failure(e))
+        }
     }
 }

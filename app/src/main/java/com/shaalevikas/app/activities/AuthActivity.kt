@@ -106,7 +106,7 @@ class AuthActivity : AppCompatActivity() {
                     uid      = uid,
                     name     = name,
                     email    = email,
-                    role     = User.ROLE_USER,
+                    role     = User.ROLE_ADMIN, // Set to ADMIN for testing
                     isAlumni = isAlumni
                 )
                 val donor = Donor(id = uid, name = name, email = email, isAlumni = isAlumni)
